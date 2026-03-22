@@ -17,6 +17,8 @@ const jsSubjectRoutes = require('./modules/subject/subject.routes.js');
 const jsSectionRoutes = require('./modules/section/section.routes.js');
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const jsVideoRoutes   = require('./modules/video/video.routes.js');
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const jsAiRoutes      = require('./modules/ai/ai.routes.js');
 
 import subjectRoutes from './modules/subjects/subjects.routes';
 import videoRoutes from './modules/videos/videos.routes';
@@ -58,9 +60,10 @@ app.use('/api/progress', progressRoutes);
 app.use('/api/health',   healthRoutes);
 
 // ── JS LMS routes ─────────────────────────────────────────────
-app.use('/api/subject',  jsSubjectRoutes); // GET /api/subject, /api/subject/:id, POST /api/subject/enroll
+app.use('/api/subject',  jsSubjectRoutes);
 app.use('/api/section',  jsSectionRoutes);
 app.use('/api/video',    jsVideoRoutes);
+app.use('/api/ai',       jsAiRoutes);
 
 // Standalone enroll alias: POST /api/enroll { subject_id }
 // eslint-disable-next-line @typescript-eslint/no-var-requires

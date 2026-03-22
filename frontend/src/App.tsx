@@ -1,8 +1,11 @@
+import { useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import Sidebar from '@/components/Sidebar';
 import Footer from '@/components/Footer';
 import PrivateRoute from '@/components/PrivateRoute';
+import AiChat from '@/components/AiChat';
+import { Sparkles } from 'lucide-react';
 
 import Login        from '@/pages/Login';
 import Register     from '@/pages/Register';
@@ -18,6 +21,7 @@ import Analytics    from '@/pages/Analytics';
 
 /** Layout wrapper for authenticated pages (Navbar + Sidebar + Footer) */
 function AppLayout() {
+  const [aiOpen, setAiOpen] = useState(false);
   return (
     <div className="flex flex-col min-h-screen">
       <Navbar />
@@ -28,6 +32,19 @@ function AppLayout() {
           <Footer />
         </div>
       </div>
+
+      {/* Floating AI button — always visible on all authenticated pages */}
+      <button
+        onClick={() => setAiOpen((o) => !o)}
+        title="AI Tutor"
+        style={{ position: 'fixed', bottom: '24px', right: '24px', zIndex: 1000 }}
+        className="w-14 h-14 rounded-full bg-gradient-to-br from-indigo-600 to-violet-600
+                   hover:from-indigo-700 hover:to-violet-700 shadow-lg hover:shadow-xl
+                   text-white flex items-center justify-center transition-all duration-200">
+        <Sparkles size={22} />
+      </button>
+
+      {aiOpen && <AiChat onClose={() => setAiOpen(false)} />}
     </div>
   );
 }

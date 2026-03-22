@@ -142,4 +142,9 @@ export const progressApi = {
     }),
 };
 
+export const aiApi = {
+  chat: (message: string) =>
+    api.post<{ success: boolean; reply: string }>('/ai/chat', { message }),
+};
+
 export default api;
